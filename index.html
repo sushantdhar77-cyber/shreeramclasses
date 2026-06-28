@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shreeram Classes | Bikaner's Premier RAS & RPSC Coaching Institute</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700;9..144,900&family=Manrope:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --maroon:#5C1A2B;
+    --maroon-dark:#34101C;
+    --gold:#C9A227;
+    --gold-light:#E8C766;
+    --cream:#FBF6EC;
+    --ink:#201A17;
+    --slate:#756C63;
+    --line: rgba(32,26,23,0.10);
+    --line-gold: rgba(201,162,39,0.35);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Manrope', sans-serif;
+    line-height:1.65;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.display{font-family:'Fraunces', serif; letter-spacing:-0.01em;}
+  .mono{font-family:'Space Mono', monospace;}
+  a{color:inherit; text-decoration:none;}
+  img{max-width:100%; display:block;}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 28px;}
+  .eyebrow{
+    font-family:'Space Mono', monospace; font-size:0.72rem; letter-spacing:0.16em;
+    text-transform:uppercase; color:var(--gold); display:flex; align-items:center; gap:10px; font-weight:700;
+  }
+  .eyebrow::before{content:""; width:22px; height:2px; background:var(--gold); display:inline-block;}
+  .gold-rule{
+    width:64px; height:3px; background:linear-gradient(90deg,var(--gold),var(--gold-light));
+    border-radius:2px; margin:18px 0 0;
+  }
+
+  /* subtle jali lattice texture */
+  .jali{
+    position:absolute; inset:0; opacity:0.07; pointer-events:none;
+    background-image:
+      radial-gradient(circle at 10px 10px, var(--gold) 1.6px, transparent 1.8px);
+    background-size:34px 34px;
+  }
+
+  /* ---------- Utility bar ---------- */
+  .utility-bar{
+    background:var(--maroon-dark); color:#D9C9A8; font-size:0.78rem;
+    padding:8px 0;
+  }
+  .utility-wrap{
+    max-width:1180px; margin:0 auto; padding:0 28px;
+    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;
+  }
+  .utility-wrap a{opacity:0.92; transition:opacity .2s;}
+  .utility-wrap a:hover{opacity:1; color:var(--gold-light);}
+  .utility-left{display:flex; gap:22px; flex-wrap:wrap;}
+
+  /* ---------- Header ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(251,246,236,0.94); backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line-gold);
+  }
+  .nav{display:flex; align-items:center; justify-content:space-between; padding:18px 28px; max-width:1180px; margin:0 auto;}
+  .brand{display:flex; align-items:center; gap:13px;}
+  .brand-mark{
+    width:48px;height:48px;border-radius:50%;
+    background:linear-gradient(155deg,var(--maroon),var(--maroon-dark));
+    border:2px solid var(--gold);
+    color:var(--gold-light); display:flex;align-items:center;justify-content:center;
+    font-family:'Fraunces',serif; font-weight:900; font-size:1.25rem; flex-shrink:0;
+  }
+  .brand-name{font-family:'Fraunces',serif; font-weight:700; font-size:1.18rem; line-height:1.1;}
+  .brand-name span{display:block; font-family:'Space Mono',monospace; font-weight:400; font-size:0.62rem; letter-spacing:0.12em; color:var(--gold); text-transform:uppercase; margin-top:3px;}
+  nav.links{display:flex; gap:30px; font-size:0.92rem; font-weight:600;}
+  nav.links a{position:relative; padding:4px 0; transition:color .2s;}
+  nav.links a::after{content:""; position:absolute; left:0; bottom:-2px; width:0; height:2px; background:var(--gold); transition:width .25s;}
+  nav.links a:hover{color:var(--maroon);}
+  nav.links a:hover::after{width:100%;}
+  .header-actions{display:flex; align-items:center; gap:16px;}
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    background:linear-gradient(135deg,var(--gold-light),var(--gold));
+    color:var(--maroon-dark); padding:12px 24px; border-radius:4px; font-weight:700; font-size:0.88rem;
+    transition:transform .2s, box-shadow .2s; border:none; cursor:pointer;
+    box-shadow:0 10px 24px -10px rgba(201,162,39,0.55);
+  }
+  .btn:hover{transform:translateY(-2px); box-shadow:0 14px 30px -10px rgba(201,162,39,0.7);}
+  .btn:focus-visible, a:focus-visible, button:focus-visible{outline:3px solid var(--maroon); outline-offset:2px;}
+  .btn-ghost{background:transparent; border:1.5px solid var(--maroon); color:var(--maroon); box-shadow:none;}
+  .btn-ghost:hover{background:var(--maroon); color:var(--cream);}
+  .menu-btn{display:none; background:none; border:none; font-size:1.6rem; cursor:pointer; color:var(--maroon);}
+
+  /* ---------- Hero ---------- */
+  .hero{position:relative; padding:64px 0 0; background:var(--cream); overflow:hidden;}
+  .badge-ribbon{
+    display:inline-flex; align-items:center; gap:8px;
+    background:rgba(92,26,43,0.06); border:1px solid var(--line-gold);
+    padding:8px 16px; border-radius:30px; font-size:0.8rem; font-weight:700; color:var(--maroon);
+    margin-bottom:22px;
+  }
+  .badge-ribbon .stars{color:var(--gold); letter-spacing:1px;}
+  .hero-grid{display:grid; grid-template-columns:1.15fr 0.85fr; gap:54px; align-items:center; padding-bottom:60px; position:relative; z-index:2;}
+  .hero h1{font-size:clamp(2.5rem, 4.6vw, 3.9rem); line-height:1.05; margin:6px 0 22px; font-weight:700;}
+  .hero h1 em{font-style:italic; color:var(--maroon); font-weight:600;}
+  .hero p.lead{font-size:1.1rem; color:var(--slate); max-width:500px; margin-bottom:32px;}
+  .hero-ctas{display:flex; gap:14px; flex-wrap:wrap; margin-bottom:42px;}
+  .stat-row{display:flex; gap:40px; flex-wrap:wrap; border-top:1px solid var(--line); padding-top:28px;}
+  .stat-num{font-family:'Fraunces',serif; font-size:2.1rem; font-weight:800; color:var(--maroon); line-height:1;}
+  .stat-label{font-size:0.74rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--slate); margin-top:6px; font-weight:600;}
+
+  .hero-art{
+    position:relative; background:linear-gradient(165deg, var(--maroon) 0%, var(--maroon-dark) 100%);
+    border-radius:14px; aspect-ratio:4/5; overflow:hidden;
+    box-shadow:0 30px 60px -20px rgba(92,26,43,0.45);
+    border:1px solid var(--line-gold);
+  }
+  .hero-art .jali{opacity:0.12; background-image:radial-gradient(circle at 10px 10px, var(--gold-light) 1.6px, transparent 1.8px);}
+  .hero-art-inner{position:relative; z-index:2; height:100%; display:flex; flex-direction:column; justify-content:space-between; padding:26px;}
+  .hero-seal{
+    width:64px; height:64px; border-radius:50%; border:2px solid var(--gold);
+    display:flex; align-items:center; justify-content:center; color:var(--gold-light);
+    font-family:'Fraunces',serif; font-weight:900; font-size:1.4rem; align-self:flex-start;
+    background:rgba(0,0,0,0.12);
+  }
+  .hero-art-card{background:rgba(251,246,236,0.97); border-radius:8px; padding:20px; font-family:'Space Mono',monospace; font-size:0.76rem; color:var(--ink);}
+  .hero-art-card .row{display:flex; justify-content:space-between; padding:6px 0; border-bottom:1px dashed var(--line);}
+  .hero-art-card .row:last-child{border-bottom:none;}
+  .hero-art-card .stamp{
+    display:inline-block; border:2px solid var(--maroon); color:var(--maroon);
+    padding:3px 10px; border-radius:3px; font-weight:700; letter-spacing:0.06em;
+    transform:rotate(-5deg); font-size:0.7rem; margin-top:10px; background:rgba(92,26,43,0.05);
+  }
+
+  /* ---------- Marquee ---------- */
+  .ticker-wrap{
+    background:var(--maroon-dark); color:var(--cream);
+    border-top:1px solid var(--line-gold); border-bottom:1px solid var(--line-gold);
+    overflow:hidden; white-space:nowrap; position:relative;
+  }
+  .ticker-wrap::before{
+    content:"NOTICE BOARD"; position:absolute; left:0; top:0; height:100%;
+    background:var(--gold); color:var(--maroon-dark); font-family:'Space Mono',monospace;
+    font-size:0.68rem; font-weight:700; letter-spacing:0.08em;
+    display:flex; align-items:center; padding:0 18px; z-index:2;
+  }
+  .ticker-track{display:inline-flex; gap:64px; padding:12px 0 12px 210px; animation:scrollLeft 30s linear infinite; font-family:'Space Mono',monospace; font-size:0.82rem;}
+  .ticker-track span{opacity:0.92;}
+  @keyframes scrollLeft{ from{transform:translateX(0);} to{transform:translateX(-50%);} }
+  @media (prefers-reduced-motion: reduce){ .ticker-track{animation:none;} }
+
+  /* ---------- Section generic ---------- */
+  section{padding:96px 0; position:relative;}
+  .section-head{max-width:660px; margin-bottom:54px;}
+  .section-head h2{font-size:clamp(1.9rem,3.2vw,2.7rem); margin-top:14px; font-weight:700;}
+  .section-head p{color:var(--slate); margin-top:16px; font-size:1.04rem;}
+  .center{text-align:center; margin-left:auto; margin-right:auto;}
+
+  /* ---------- Trust strip ---------- */
+  .trust-strip{background:var(--maroon); color:var(--cream); padding:46px 0;}
+  .trust-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:30px; text-align:center;}
+  .trust-grid .stat-num{color:var(--gold-light); font-size:2.4rem;}
+  .trust-grid .stat-label{color:#D9C9A8;}
+
+  /* ---------- Courses ---------- */
+  .course-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:24px;}
+  .course-card{
+    background:#fff; border:1px solid var(--line); border-radius:10px; padding:32px;
+    transition:transform .25s, box-shadow .25s, border-color .25s; position:relative; overflow:hidden;
+  }
+  .course-card::before{content:""; position:absolute; top:0; left:0; width:4px; height:0; background:var(--gold); transition:height .3s;}
+  .course-card:hover{transform:translateY(-6px); box-shadow:0 22px 40px -20px rgba(92,26,43,0.25); border-color:var(--line-gold);}
+  .course-card:hover::before{height:100%;}
+  .course-num{font-family:'Space Mono',monospace; color:var(--gold); font-size:0.78rem; font-weight:700;}
+  .course-card h3{font-size:1.22rem; margin:12px 0 9px; font-weight:700;}
+  .course-card p{color:var(--slate); font-size:0.93rem;}
+  .course-tags{display:flex; gap:6px; flex-wrap:wrap; margin-top:16px;}
+  .course-tags span{font-size:0.68rem; font-family:'Space Mono',monospace; text-transform:uppercase; border:1px solid var(--line); padding:3px 9px; border-radius:20px; color:var(--slate);}
+
+  /* ---------- Why us ---------- */
+  .why-section{background:#fff; border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+  .why-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:38px 50px;}
+  .why-item{display:flex; gap:18px;}
+  .why-icon{
+    flex-shrink:0; width:50px; height:50px; border-radius:50%;
+    background:var(--cream); border:1.5px solid var(--gold); color:var(--maroon);
+    display:flex; align-items:center; justify-content:center; font-family:'Fraunces',serif; font-weight:700; font-size:1.1rem;
+  }
+  .why-item h3{font-size:1.08rem; margin-bottom:6px; font-weight:700;}
+  .why-item p{color:var(--slate); font-size:0.93rem;}
+
+  /* ---------- Hall of Achievers (signature) ---------- */
+  .wall{background:var(--maroon-dark); color:var(--cream); position:relative;}
+  .wall .jali{opacity:0.05;}
+  .wall .eyebrow{color:var(--gold-light);}
+  .wall .eyebrow::before{background:var(--gold-light);}
+  .wall .section-head p{color:#C9B8A4;}
+  .wall .section-head h2{color:var(--cream);}
+  .achiever-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:22px; position:relative; z-index:2;}
+  .achiever-card{
+    background:rgba(251,246,236,0.04); border:1px solid var(--line-gold); border-radius:10px;
+    padding:26px 20px; text-align:center;
+    opacity:0; transform:translateY(16px); transition:opacity .5s, transform .5s;
+  }
+  .achiever-card.show{opacity:1; transform:translateY(0);}
+  .achiever-frame{
+    width:78px; height:78px; border-radius:50%; margin:0 auto 16px;
+    border:2.5px solid var(--gold); padding:3px;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .achiever-frame span{
+    width:100%; height:100%; border-radius:50%; background:linear-gradient(155deg,var(--maroon),var(--maroon-dark));
+    display:flex; align-items:center; justify-content:center; font-family:'Fraunces',serif; font-weight:800; font-size:1.3rem; color:var(--gold-light);
+  }
+  .achiever-card h3{font-size:1rem; margin-bottom:4px;}
+  .achiever-card .roll{font-family:'Space Mono',monospace; font-size:0.7rem; color:#B8A892; margin-bottom:8px; display:block;}
+  .achiever-card .exam{font-size:0.85rem; color:#D9C9A8; margin-bottom:12px;}
+  .stamp-pill{
+    font-family:'Space Mono',monospace; font-size:0.66rem; font-weight:700; letter-spacing:0.06em;
+    color:var(--gold-light); border:1.5px solid var(--gold-light); padding:4px 12px; border-radius:3px;
+    display:inline-block; transform:rotate(-3deg);
+  }
+  .wall-note{font-size:0.84rem; color:#B8A892; margin-top:30px; font-style:italic; text-align:center;}
+
+  /* ---------- Testimonials ---------- */
+  .testi-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:24px;}
+  .testi-card{background:#fff; border:1px solid var(--line); border-radius:10px; padding:28px; position:relative;}
+  .testi-quote-mark{font-family:'Fraunces',serif; font-size:2.6rem; color:var(--gold); line-height:1; opacity:0.5;}
+  .testi-card p{color:var(--ink); font-size:0.95rem; margin:10px 0 18px;}
+  .testi-name{font-weight:700; font-size:0.92rem;}
+  .testi-meta{font-size:0.78rem; color:var(--slate);}
+
+  /* ---------- Faculty ---------- */
+  .faculty-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:22px;}
+  .faculty-card{text-align:center; background:#fff; border:1px solid var(--line); border-radius:10px; padding:26px 16px; transition:box-shadow .25s, transform .25s;}
+  .faculty-card:hover{transform:translateY(-4px); box-shadow:0 18px 34px -20px rgba(92,26,43,0.25);}
+  .faculty-avatar{
+    width:80px; height:80px; border-radius:50%; margin:0 auto 14px;
+    background:var(--cream); border:2px solid var(--gold);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Fraunces',serif; font-weight:700; font-size:1.4rem; color:var(--maroon);
+  }
+  .faculty-card h3{font-size:0.98rem; font-weight:700;}
+  .faculty-card p{font-size:0.82rem; color:var(--slate);}
+
+  /* ---------- Contact ---------- */
+  .contact-section{background:#fff; border-top:1px solid var(--line);}
+  .contact-wrap{
+    display:grid; grid-template-columns:1fr 1fr; gap:50px;
+    background:var(--cream); border:1px solid var(--line-gold); border-radius:14px; padding:48px;
+  }
+  .contact-wrap h2{font-size:1.8rem; margin-bottom:16px; font-weight:700;}
+  .contact-row{display:flex; gap:14px; margin-bottom:20px; align-items:flex-start;}
+  .contact-row .ico{
+    width:40px; height:40px; border-radius:8px; background:#fff;
+    border:1px solid var(--line-gold); display:flex; align-items:center; justify-content:center;
+    flex-shrink:0; color:var(--maroon); font-weight:700; font-family:'Space Mono',monospace;
+  }
+  .contact-row div p{color:var(--slate); font-size:0.93rem;}
+  .placeholder{color:var(--maroon); font-weight:700;}
+  form{display:flex; flex-direction:column; gap:15px;}
+  form input, form textarea{
+    border:1px solid var(--line); border-radius:6px; padding:13px 15px;
+    font-family:'Manrope',sans-serif; font-size:0.93rem; background:#fff;
+  }
+  form input:focus, form textarea:focus{outline:none; border-color:var(--gold);}
+  form label{font-size:0.78rem; font-weight:700; color:var(--slate); margin-bottom:-9px;}
+
+  footer{background:var(--maroon-dark); color:#C9B8A4; padding:46px 0 28px;}
+  .footer-grid{display:grid; grid-template-columns:1.4fr 1fr 1fr; gap:40px; padding-bottom:34px; border-bottom:1px solid rgba(201,162,39,0.2);}
+  .footer-brand{display:flex; align-items:center; gap:12px; margin-bottom:14px;}
+  .footer-grid h4{color:var(--cream); font-size:0.9rem; margin-bottom:14px; font-family:'Space Mono',monospace; letter-spacing:0.05em; text-transform:uppercase;}
+  .footer-grid p, .footer-grid a{font-size:0.88rem; display:block; margin-bottom:8px; color:#C9B8A4;}
+  .footer-grid a:hover{color:var(--gold-light);}
+  .footer-bottom{display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; padding-top:24px; font-size:0.82rem;}
+
+  @media(max-width:880px){
+    nav.links{display:none;}
+    .menu-btn{display:block;}
+    .hero-grid{grid-template-columns:1fr;}
+    .hero-art{max-width:360px; margin:0 auto;}
+    .course-grid{grid-template-columns:1fr 1fr;}
+    .why-grid{grid-template-columns:1fr;}
+    .achiever-grid{grid-template-columns:1fr 1fr;}
+    .testi-grid{grid-template-columns:1fr;}
+    .faculty-grid{grid-template-columns:1fr 1fr;}
+    .contact-wrap{grid-template-columns:1fr; padding:30px;}
+    .trust-grid{grid-template-columns:1fr 1fr;}
+    .footer-grid{grid-template-columns:1fr;}
+  }
+  @media(max-width:520px){
+    .course-grid{grid-template-columns:1fr;}
+    .faculty-grid{grid-template-columns:1fr 1fr;}
+    .achiever-grid{grid-template-columns:1fr;}
+    .stat-row{gap:26px;}
+    section{padding:70px 0;}
+    .utility-wrap{font-size:0.7rem;}
+  }
+</style>
+</head>
+<body>
+
+<div class="utility-bar">
+  <div class="utility-wrap">
+    <div class="utility-left">
+      <a href="tel:+910000000000">📞 [Add phone number]</a>
+      <a href="#contact">📍 Bikaner, Rajasthan</a>
+    </div>
+    <span>Bikaner's Trusted Name in RAS &amp; RPSC Coaching</span>
+  </div>
+</div>
+
+<header>
+  <div class="nav">
+    <div class="brand">
+      <div class="brand-mark">श्री</div>
+      <div class="brand-name">Shreeram Classes
+        <span>Est. Bikaner · Rajasthan</span>
+      </div>
+    </div>
+    <nav class="links">
+      <a href="#courses">Courses</a>
+      <a href="#why">Why Us</a>
+      <a href="#results">Achievers</a>
+      <a href="#testimonials">Testimonials</a>
+      <a href="#faculty">Faculty</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <a href="#contact" class="btn">Enroll Now</a>
+      <button class="menu-btn" aria-label="Menu">☰</button>
+    </div>
+  </div>
+</header>
+
+<main class="hero">
+  <div class="jali"></div>
+  <div class="wrap hero-grid">
+    <div>
+      <div class="badge-ribbon"><span class="stars">★★★★★</span> Bikaner's Leading RAS &amp; RPSC Institute</div>
+      <p class="eyebrow">RAS · RPSC · Rajasthan Govt Exams</p>
+      <h1>Where Bikaner's <em>future officers</em> begin their journey.</h1>
+      <p class="lead">For years, Shreeram Classes has been the name Bikaner trusts for RAS, RPSC, Patwari, LDC, REET, Police and every Rajasthan government recruitment exam — built on disciplined teaching and a growing wall of selections.</p>
+      <div class="hero-ctas">
+        <a href="#contact" class="btn">Book a Free Demo Class</a>
+        <a href="#courses" class="btn btn-ghost">View Courses</a>
+      </div>
+      <div class="stat-row">
+        <div><div class="stat-num" data-count="500">0+</div><div class="stat-label">Students Trained</div></div>
+        <div><div class="stat-num" data-count="100">0+</div><div class="stat-label">Selections</div></div>
+        <div><div class="stat-num" data-count="15">0+</div><div class="stat-label">Years in Bikaner</div></div>
+      </div>
+    </div>
+    <div class="hero-art">
+      <div class="jali"></div>
+      <div class="hero-art-inner">
+        <div class="hero-seal">श्री</div>
+        <div class="hero-art-card">
+          <div class="row"><span>CENTRE</span><span>SHREERAM CLASSES</span></div>
+          <div class="row"><span>BATCH</span><span>RAS / RPSC 2026</span></div>
+          <div class="row"><span>MODE</span><span>Offline · Bikaner</span></div>
+          <div class="row"><span>STATUS</span><span>Admissions Open</span></div>
+          <span class="stamp">ENROLLING NOW</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ticker-wrap">
+    <div class="ticker-track">
+      <span>📌 New RAS foundation batch starting soon — seats limited</span>
+      <span>📌 Free weekly mock test every Sunday</span>
+      <span>📌 RPSC, Patwari &amp; LDC batches now open for admission</span>
+      <span>📌 Doubt-clearing sessions every evening</span>
+      <span>📌 New RAS foundation batch starting soon — seats limited</span>
+      <span>📌 Free weekly mock test every Sunday</span>
+      <span>📌 RPSC, Patwari &amp; LDC batches now open for admission</span>
+      <span>📌 Doubt-clearing sessions every evening</span>
+    </div>
+  </div>
+</main>
+
+<div class="trust-strip">
+  <div class="wrap trust-grid">
+    <div><div class="stat-num" data-count="500">0+</div><div class="stat-label">Students Trained</div></div>
+    <div><div class="stat-num" data-count="100">0+</div><div class="stat-label">Selections</div></div>
+    <div><div class="stat-num" data-count="15">0+</div><div class="stat-label">Years of Legacy</div></div>
+    <div><div class="stat-num" data-count="6">0+</div><div class="stat-label">Exam Categories</div></div>
+  </div>
+</div>
+
+<section id="courses">
+  <div class="wrap">
+    <div class="section-head center">
+      <p class="eyebrow" style="justify-content:center;">Courses</p>
+      <h2>One roof, every Rajasthan govt exam.</h2>
+      <p>Choose a track built around the exam pattern you're preparing for — each with its own syllabus coverage, test series and study material.</p>
+    </div>
+    <div class="course-grid">
+      <div class="course-card">
+        <div class="course-num">01</div>
+        <h3>RAS — Pre + Mains</h3>
+        <p>Complete coverage of GS, Rajasthan GK, CSAT and Mains answer-writing practice with weekly tests.</p>
+        <div class="course-tags"><span>Prelims</span><span>Mains</span><span>Answer Writing</span></div>
+      </div>
+      <div class="course-card">
+        <div class="course-num">02</div>
+        <h3>RPSC Recruitment Exams</h3>
+        <p>Targeted batches for RPSC-conducted posts — School Lecturer, Senior Teacher, AEN and other notified vacancies.</p>
+        <div class="course-tags"><span>RPSC</span><span>Subject Tests</span></div>
+      </div>
+      <div class="course-card">
+        <div class="course-num">03</div>
+        <h3>Patwari &amp; LDC</h3>
+        <p>Reasoning, GK, Maths and computer basics tailored to Patwari and LDC exam patterns.</p>
+        <div class="course-tags"><span>Patwari</span><span>LDC</span></div>
+      </div>
+      <div class="course-card">
+        <div class="course-num">04</div>
+        <h3>Police Constable &amp; SI</h3>
+        <p>GK, reasoning and physical-exam guidance for Rajasthan Police recruitment.</p>
+        <div class="course-tags"><span>Constable</span><span>Sub-Inspector</span></div>
+      </div>
+      <div class="course-card">
+        <div class="course-num">05</div>
+        <h3>REET</h3>
+        <p>Child development, pedagogy and subject-wise preparation for Level 1 &amp; Level 2.</p>
+        <div class="course-tags"><span>Level 1</span><span>Level 2</span></div>
+      </div>
+      <div class="course-card">
+        <div class="course-num">06</div>
+        <h3>General Govt Exam Batch</h3>
+        <p>For every other Rajasthan state-level exam — flexible batch covering common GK and reasoning core.</p>
+        <div class="course-tags"><span>All Govt Exams</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="why" class="why-section">
+  <div class="wrap">
+    <div class="section-head center">
+      <p class="eyebrow" style="justify-content:center;">Why Shreeram Classes</p>
+      <h2>Built for the exam, not just the syllabus.</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-item">
+        <div class="why-icon">01</div>
+        <div><h3>Experienced Faculty</h3><p>Subject teachers who have trained generations of Rajasthan govt exam aspirants in Bikaner.</p></div>
+      </div>
+      <div class="why-item">
+        <div class="why-icon">02</div>
+        <div><h3>Weekly Test Series</h3><p>Every batch sits a structured test each week, with rank lists and answer discussion.</p></div>
+      </div>
+      <div class="why-item">
+        <div class="why-icon">03</div>
+        <div><h3>Updated Study Material</h3><p>Notes and practice sets revised in line with the latest exam pattern and notifications.</p></div>
+      </div>
+      <div class="why-item">
+        <div class="why-icon">04</div>
+        <div><h3>Personal Doubt Sessions</h3><p>Small batch sizes so every student gets one-on-one attention when stuck.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="results" class="wall">
+  <div class="jali"></div>
+  <div class="wrap">
+    <div class="section-head center">
+      <p class="eyebrow" style="justify-content:center;">Hall of Achievers</p>
+      <h2>Our students, on the result list.</h2>
+      <p>A growing wall of selections from Shreeram Classes — updated as fresh results are announced.</p>
+    </div>
+    <div class="achiever-grid">
+      <div class="achiever-card" data-row>
+        <div class="achiever-frame"><span>01</span></div>
+        <h3>Student Name</h3>
+        <span class="roll">RJ-0001</span>
+        <div class="exam">RAS 2025 — Mains</div>
+        <span class="stamp-pill">SELECTED</span>
+      </div>
+      <div class="achiever-card" data-row>
+        <div class="achiever-frame"><span>02</span></div>
+        <h3>Student Name</h3>
+        <span class="roll">RJ-0002</span>
+        <div class="exam">RPSC — School Lecturer</div>
+        <span class="stamp-pill">SELECTED</span>
+      </div>
+      <div class="achiever-card" data-row>
+        <div class="achiever-frame"><span>03</span></div>
+        <h3>Student Name</h3>
+        <span class="roll">RJ-0003</span>
+        <div class="exam">Patwari Recruitment</div>
+        <span class="stamp-pill">SELECTED</span>
+      </div>
+      <div class="achiever-card" data-row>
+        <div class="achiever-frame"><span>04</span></div>
+        <h3>Student Name</h3>
+        <span class="roll">RJ-0004</span>
+        <div class="exam">REET Level 2</div>
+        <span class="stamp-pill">SELECTED</span>
+      </div>
+    </div>
+    <p class="wall-note">Note: replace the placeholder names above with your real students' results before publishing — this wall is your strongest proof of trust, so keep it genuine.</p>
+  </div>
+</section>
+
+<section id="testimonials">
+  <div class="wrap">
+    <div class="section-head center">
+      <p class="eyebrow" style="justify-content:center;">In Their Words</p>
+      <h2>What our students say.</h2>
+      <p>Add real quotes from your students once you've collected them — shown below as placeholders.</p>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="testi-quote-mark">"</div>
+        <p>[Add a real testimonial from a student here — what they appreciated about the classes, teaching style, or results.]</p>
+        <div class="testi-name">Student Name</div>
+        <div class="testi-meta">Selected — [Exam Name]</div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-quote-mark">"</div>
+        <p>[Add a real testimonial from a student here — what they appreciated about the classes, teaching style, or results.]</p>
+        <div class="testi-name">Student Name</div>
+        <div class="testi-meta">Selected — [Exam Name]</div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-quote-mark">"</div>
+        <p>[Add a real testimonial from a student here — what they appreciated about the classes, teaching style, or results.]</p>
+        <div class="testi-name">Student Name</div>
+        <div class="testi-meta">Selected — [Exam Name]</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faculty" class="why-section">
+  <div class="wrap">
+    <div class="section-head center">
+      <p class="eyebrow" style="justify-content:center;">Faculty</p>
+      <h2>Teachers who've walked this road before.</h2>
+      <p>Add your actual faculty names, subjects and photos here once ready — shown below as placeholders.</p>
+    </div>
+    <div class="faculty-grid">
+      <div class="faculty-card"><div class="faculty-avatar">01</div><h3>Faculty Name</h3><p>Subject — GK / History</p></div>
+      <div class="faculty-card"><div class="faculty-avatar">02</div><h3>Faculty Name</h3><p>Subject — Reasoning</p></div>
+      <div class="faculty-card"><div class="faculty-avatar">03</div><h3>Faculty Name</h3><p>Subject — Maths</p></div>
+      <div class="faculty-card"><div class="faculty-avatar">04</div><h3>Faculty Name</h3><p>Subject — English</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact-section">
+  <div class="wrap">
+    <div class="contact-wrap">
+      <div>
+        <p class="eyebrow">Get In Touch</p>
+        <h2>Visit or call the centre.</h2>
+        <div class="contact-row">
+          <div class="ico">📍</div>
+          <div><strong>Address</strong><p class="placeholder">[Add your full centre address — area, Bikaner, Rajasthan]</p></div>
+        </div>
+        <div class="contact-row">
+          <div class="ico">📞</div>
+          <div><strong>Phone</strong><p class="placeholder">[Add your phone / WhatsApp number]</p></div>
+        </div>
+        <div class="contact-row">
+          <div class="ico">✉️</div>
+          <div><strong>Email</strong><p class="placeholder">[Add your email address]</p></div>
+        </div>
+        <div class="contact-row">
+          <div class="ico">🕘</div>
+          <div><strong>Timings</strong><p>[Add your class timings, e.g. 7 AM – 8 PM, all days]</p></div>
+        </div>
+      </div>
+      <form onsubmit="event.preventDefault(); document.getElementById('formMsg').style.display='block';">
+        <label for="name">Full Name</label>
+        <input id="name" type="text" placeholder="Your name" required>
+        <label for="phone">Phone Number</label>
+        <input id="phone" type="tel" placeholder="10-digit mobile number" required>
+        <label for="course">Interested In</label>
+        <input id="course" type="text" placeholder="e.g. RAS, RPSC, Patwari">
+        <label for="msg">Message (optional)</label>
+        <textarea id="msg" rows="3" placeholder="Any question for us?"></textarea>
+        <button type="submit" class="btn">Request a Callback</button>
+        <p id="formMsg" style="display:none; color:#4F7942; font-size:0.85rem;">Thanks — this form needs to be connected to your email/WhatsApp to actually receive messages. Ask your developer to link it up.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">
+          <div class="brand-mark">श्री</div>
+          <div class="brand-name" style="color:var(--cream);">Shreeram Classes<span>Bikaner, Rajasthan</span></div>
+        </div>
+        <p style="max-width:280px;">Bikaner's trusted institute for RAS, RPSC and every Rajasthan government exam.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <a href="#courses">Courses</a>
+        <a href="#results">Achievers</a>
+        <a href="#faculty">Faculty</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <p>[Address — Bikaner, Rajasthan]</p>
+        <p>[Phone number]</p>
+        <p>[Email address]</p>
+      </div>
+    </div>
+    <div class="footer-bottom wrap" style="padding-left:0;padding-right:0;">
+      <span>© <span id="year"></span> Shreeram Classes, Bikaner. All rights reserved.</span>
+      <span>Designed for Bikaner's next generation of officers.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Animated counters
+  const counters = document.querySelectorAll('[data-count]');
+  const countObs = new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        const el = entry.target;
+        const target = parseInt(el.getAttribute('data-count'),10);
+        let cur = 0;
+        const step = Math.max(1, Math.round(target/40));
+        const interval = setInterval(()=>{
+          cur += step;
+          if(cur >= target){ cur = target; clearInterval(interval); }
+          el.textContent = cur + '+';
+        }, 28);
+        countObs.unobserve(el);
+      }
+    });
+  }, {threshold:0.4});
+  counters.forEach(c=>countObs.observe(c));
+
+  // Reveal achiever cards on scroll
+  const rows = document.querySelectorAll('[data-row]');
+  const obs = new IntersectionObserver((entries)=>{
+    entries.forEach((e,i)=>{
+      if(e.isIntersecting){
+        setTimeout(()=> e.target.classList.add('show'), i*120);
+        obs.unobserve(e.target);
+      }
+    });
+  }, {threshold:0.2});
+  rows.forEach(r=>obs.observe(r));
+
+  // Mobile menu toggle
+  const menuBtn = document.querySelector('.menu-btn');
+  const navLinks = document.querySelector('nav.links');
+  menuBtn.addEventListener('click', ()=>{
+    const isOpen = navLinks.style.display === 'flex';
+    navLinks.style.display = isOpen ? 'none' : 'flex';
+    navLinks.style.flexDirection = 'column';
+    navLinks.style.position = 'absolute';
+    navLinks.style.top = '78px';
+    navLinks.style.right = '28px';
+    navLinks.style.background = '#FBF6EC';
+    navLinks.style.padding = '18px 24px';
+    navLinks.style.borderRadius = '10px';
+    navLinks.style.border = '1px solid rgba(201,162,39,0.3)';
+    navLinks.style.boxShadow = '0 16px 36px -12px rgba(92,26,43,0.3)';
+  });
+</script>
+
+</body>
+</html>
